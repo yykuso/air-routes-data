@@ -124,7 +124,7 @@ function parseCell(cell, labels) {
   let mode = "regular", group = 0, text = "", linkedSinceSep = false;
   const push = (dest) => items.push({ dest, notes: [], mode, group });
   const flush = () => {
-    const t = stripMarkup(text).replace(/^(?:and|&|及び|と)\s+/i, "").replace(/\s+(?:and|&)$/i, "").replace(/^[・\s,.;/]+|[・\s,.;:]+$/g, "").trim();
+    const t = stripMarkup(text).replace(/^(?:and|&|及び|と)\s+/i, "").replace(/\s+(?:and|&)$/i, "").replace(/^[・\s,.;/|]+|[・\s,.;:|]+$/g, "").trim();
     text = "";
     // リンクの前後に付いた飾りの文字は行き先ではない
     const heading = /^\[?(?:季節(?:運航|便|限定|運行)?|(チャーター)便?|(通年)(?:運航|便)?)\]?\s*[：:]?$/.exec(t);

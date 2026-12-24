@@ -1,0 +1,50 @@
+name: Update data
+
+on:
+  schedule:
+    - cron: "23 18 3 * *" # 毎月 4 日 3:23（日本時間）
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 件数の大きな変化を認める
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm test
+      - run: node scripts/fetch.mjs
+      - name: Build
+        env:
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: node scripts/build.mjs $FORCE
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- public/airports.geojson public/routes.geojson; then
+            echo "変更なし"
+            exit 0
+          fi
+          branch="data/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add public reports
+          git commit -m "データを更新（$(date -u +%Y-%m-%d)）"
+          git push origin "$branch"
+          head -c 60000 reports/latest.md > "$RUNNER_TEMP/body.md"
+          gh pr create --title "データを更新（$(date -u +%Y-%m-%d)）" --body-file "$RUNNER_TEMP/body.md" --head "$branch" --base main
