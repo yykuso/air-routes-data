@@ -54,3 +54,23 @@ test("番号付きの引数は、その番号の位置に入る", () => {
 test("就航制限の表は使わない", () => {
   assert.equal(isPassengerTable(["Operations", "Perimeter restrictions"]), false);
 });
+
+test("「〜以前」「閉鎖時点」の表は現在の路線ではない", () => {
+  assert.equal(isPassengerTable(["就航路線", "中部国際空港開港以前の定期就航路線"]), false);
+  assert.equal(isPassengerTable(["Airlines and destinations at the time of airport closure"]), false);
+});
+
+test("閉じ忘れたリンクがあっても、次の行からは正しく区切る", () => {
+  assert.deepEqual(splitParams(" [[A]] | [[Tashkent Airport\n| [[B]] | [[Rome]]"), [" [[A]] ", " [[Tashkent Airport\n", " [[B]] ", " [[Rome]]"]);
+});
+
+test("表の直前の太字・定義の行と、全便運休の一文も見出しとして読む", () => {
+  const usable = (before) => isPassengerTable(findDestinationTables(`== 就航路線 ==\n${before}\n{{空港就航地\n| A | B }}`)[0].headings);
+  assert.equal(usable("'''かつて乗り入れていた航空会社'''"), false);
+  assert.equal(usable("; 運休・廃止した航空会社・路線"), false);
+  assert.equal(usable("Since 2022, all passenger flights have been suspended indefinitely due to the war. Before that date, the following airlines flew."), false);
+  assert.equal(usable("Regular and charter flights to Lviv before 24 February 2022."), false);
+  assert.equal(usable("'''国内線'''"), true);
+  assert.equal(usable("Destinations to the EU are suspended until further notice."), true);
+  assert.equal(usable("8 社が運航している（運休中含む）。過去の経緯は歴史を参照。"), true);
+});

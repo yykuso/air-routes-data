@@ -2,12 +2,12 @@
 
 | | 前回 | 今回 |
 |---|---|---|
-| 空港 | - | 4301 |
-| 区間 | - | 32046 |
+| 空港 | 4607 | 4606 |
+| 区間 | 34024 | 34011 |
 
-- 出どころ：Wikipedia 28919、VRS（未確認）3127、公式で確認 0
-- 両端に表があるのに片方にしか載っていない区間：5110
-- 空港に結び付かなかった行き先：1378 種類、のべ 7217 件
+- 出どころ：Wikipedia 33850、VRS（未確認）161、公式で確認 0
+- 両端に表があるのに片方にしか載っていない区間：4417
+- 空港に結び付かなかった行き先：432 種類、のべ 548 件
 
 ## 10% 以上の変化
 
@@ -17,108 +17,125 @@
 
 なし
 
+## 全便運休・閉鎖中とみなした空港
+
+- Igor Sikorsky Kyiv International Airport (Zhuliany)
+- Boryspil International Airport
+- Odesa International Airport
+- Lviv International Airport
+- Dnipro International Airport
+- Simferopol International Airport
+- Mykolaiv International Airport [CLOSED]
+- Ivano-Frankivsk International Airport
+- Kharkiv International Airport
+- Zaporizhzhia International Airport
+- Uzhhorod International Airport
+- Chernivtsi International Airport
+- Muan International Airport
+- Kherson International Airport
+
 ## 結び付かなかった行き先（多い順に 100 件）
 
-- Chicago–O'Hare：167（例 Luis Muñoz Marín International Airport）
-- Heraklion International Airport：154（例 Heathrow Airport）
-- Paris–Charles de Gaulle：112（例 John F. Kennedy International Airport）
-- Toronto–Pearson：105（例 Luis Muñoz Marín International Airport）
-- Islam Karimov Tashkent International Airport：102（例 Madrid–Barajas Airport）
-- London–Heathrow：93（例 John F. Kennedy International Airport）
-- Leonardo da Vinci–Fiumicino Airport：92（例 Athens International Airport）
-- EuroAirport Basel Mulhouse Freiburg：90（例 Heathrow Airport）
-- Rome–Fiumicino：89（例 John F. Kennedy International Airport）
-- Adler-Sochi International Airport：88（例 Ben Gurion Airport）
-- Bangkok–Suvarnabhumi：84（例 Madrid–Barajas Airport）
-- Seattle/Tacoma：82（例 John F. Kennedy International Airport）
-- New York–JFK：77（例 Luis Muñoz Marín International Airport）
-- Ürümqi Diwopu International Airport：77（例 Tianjin Binhai International Airport）
-- Montréal–Trudeau：76（例 Luis Muñoz Marín International Airport）
-- Tokyo–Narita：76（例 Madrid–Barajas Airport）
-- London–Gatwick：73（例 Madrid–Barajas Airport）
-- Vienna Airport：72（例 Los Angeles International Airport）
-- Milan–Malpensa：69（例 John F. Kennedy International Airport）
-- Kuala Lumpur–International：69（例 Paris Charles de Gaulle Airport）
-- Taipei–Taoyuan：67（例 John F. Kennedy International Airport）
-- Washington–Dulles：65（例 Luis Muñoz Marín International Airport）
-- Houston–Intercontinental：62（例 Luis Muñoz Marín International Airport）
-- Stockholm–Arlanda：56（例 Athens International Airport）
-- Chengdu–Tianfu：51（例 Madrid–Barajas Airport）
-- Osaka–Kansai：51（例 Paris Charles de Gaulle Airport）
-- Falcone Borsellino Airport：50（例 Amsterdam Airport Schiphol）
-- New York–LaGuardia：50（例 Luis Muñoz Marín International Airport）
-- Washington–National：50（例 Luis Muñoz Marín International Airport）
-- Tokyo–Haneda：50（例 John F. Kennedy International Airport）
-- London Gatwick Airport：50（例 Tunis–Carthage International Airport）
-- Bole International Airport：46（例 O. R. Tambo International Airport）
-- Paris–Orly：45（例 Madrid–Barajas Airport）
-- Warsaw–Chopin：44（例 John F. Kennedy International Airport）
-- Detroit Metropolitan Wayne County Airport：42（例 Heathrow Airport）
-- Bangkok–Don Mueang：41（例 Kuala Lumpur International Airport）
-- Beijing–Capital：40（例 John F. Kennedy International Airport）
-- Istanbul–Sabiha Gökçen：40（例 Madrid–Barajas Airport）
-- London–Stansted：38（例 Madrid–Barajas Airport）
-- London–Luton：36（例 Madrid–Barajas Airport）
-- Humberto Delgado Airport：35（例 Amsterdam Airport Schiphol）
-- Chișinău Eugen Doga International Airport：34（例 Amsterdam Airport Schiphol）
-- Zürich Airport：34（例 Belgrade Nikola Tesla Airport）
-- （リンクなし）|：33（例 Vienna International Airport）
-- Gago Coutinho Airport：32（例 Amsterdam Airport Schiphol）
-- OR Tambo International Airport：32（例 N'djili International Airport）
-- Chicago–Midway：30（例 Luis Muñoz Marín International Airport）
-- Cristiano Ronaldo International Airport：29（例 Amsterdam Airport Schiphol）
-- Montréal–Pierre Elliott Trudeau International Airport：29（例 Tunis–Carthage International Airport）
-- Kurumoch Airport：29（例 Koltsovo International Airport）
-- Madrid Airport：27（例 London City Airport）
-- David Ben Gurion International Airport：26（例 Athens International Airport）
-- Oran Es Sénia Airport：26（例 Paris Charles de Gaulle Airport）
-- Port Bouet Airport：25（例 Jomo Kenyatta International Airport）
-- Surgut International Airport：25（例 Koltsovo International Airport）
-- London Luton Airport：24（例 Josep Tarradellas Barcelona–El Prat Airport）
-- Barcelona Airport：24（例 London City Airport）
-- Bolshoye Savino Airport：24（例 Sochi International Airport）
-- Lihue Airport：23（例 Los Angeles International Airport）
-- Boston Logan International Airport：23（例 Amsterdam Airport Schiphol）
-- Houston–Hobby：22（例 Luis Muñoz Marín International Airport）
-- Samarqand International Airport：22（例 Ben Gurion Airport）
-- Prague Airport：22（例 Liverpool John Lennon Airport）
-- Budapest Airport：21（例 Tallinn Airport）
-- Catania Airport：21（例 London Stansted Airport）
-- Vasil Levski Sofia Airport：21（例 London Stansted Airport）
-- Belfast–International：21（例 Gatwick Airport）
-- Bordeaux Airport：21（例 Marrakesh Menara Airport）
-- Sunan Shuofang International Airport：21（例 Kansai International Airport）
-- Olbia Airport：20（例 London Stansted Airport）
-- Strigino Airport：20（例 Koltsovo International Airport）
-- Charles M. Schulz–Sonoma County Airport：19（例 Los Angeles International Airport）
-- Shota Rustaveli Tbilisi International Airport：19（例 Amsterdam Airport Schiphol）
-- Roshchino Airport：19（例 Dubai International Airport）
-- Amsterdam Airport：19（例 London City Airport）
-- Montréal-Pierre Elliott Trudeau International Airport：19（例 Gatineau-Ottawa Executive Airport）
-- Tirana International Airport：18（例 Amsterdam Airport Schiphol）
-- Tromsø Airport, Langnes：18（例 Paris Charles de Gaulle Airport）
-- Frankfurt–Hahn Airport：18（例 Marrakesh Menara Airport）
-- Chengdu–Shuangliu：18（例 Macau International Airport）
-- Fès–Saïs Airport：17（例 Amsterdam Airport Schiphol）
-- Madrid-Barajas Airport：17（例 Arturo Merino Benítez International Airport）
-- Santorini (Thira) International Airport：17（例 Paris Charles de Gaulle Airport）
-- Jakarta–Soekarno-Hatta：17（例 Kuala Lumpur International Airport）
-- Bastia – Poretta Airport：17（例 Stockholm Arlanda Airport）
-- Omsk Tsentralny Airport：17（例 Koltsovo International Airport）
-- Knevichi Airport：17（例 Shenyang Taoxian International Airport）
-- Hartsfield-Jackson Atlanta International Airport：16（例 Madrid–Barajas Airport）
-- Dr. Antonio Agostinho Neto International Airport：16（例 José Martí International Airport）
-- Bergamo Airport：16（例 Helsinki Airport）
-- Bergen Airport：16（例 Josep Tarradellas Barcelona–El Prat Airport）
-- Bari Airport：16（例 Hahn Airport）
-- Agadir Airport：16（例 Vienna International Airport）
-- Nice Airport：16（例 Vilnius Airport）
-- Alicante Airport：16（例 Luton Airport）
-- Alykel Airport：16（例 Koltsovo International Airport）
-- Shahjalal International Airport：16（例 Velana International Airport）
-- Malta Airport：15（例 Amsterdam Airport Schiphol）
-- Chicago O'Hare International Airport：15（例 Amsterdam Airport Schiphol）
-- Funchal Airport：15（例 Tallinn Airport）
+- （リンクなし）Cropdusting：10（例 Wageningen Airstrip）
+- （リンクなし）Hajj & Umrah：7（例 Mitiga International Airport）
+- （リンクなし）Mining charter：6（例 Townsville Airport）
+- （リンクなし）Bahía Solano：6（例 El Caraño Airport）
+- Nieuw Nickerie：5（例 Wageningen Airstrip）
+- Saramacca District：5（例 Jarikaba Airstrip）
+- Discovery Islands：4（例 Kenmore Air Harbor）
+- （リンクなし）Mining Charter：4（例 Mount Isa Airport）
+- （リンクなし）Puruk Cahu：4（例 Syamsudin Noor International Airport）
+- Blakely Island Airport：3（例 Bellingham International Airport）
+- （リンクなし）Ürjar：3（例 Nursultan Nazarbayev International Airport）
+- Peleliu Airfield：3（例 Roman Tmetuchl International Airport）
+- Lewa Airport：3（例 Mara Serena Airport）
+- （リンクなし）Illu：3（例 Sentani International Airport）
+- （リンクなし）Mulia：3（例 Sentani International Airport）
+- （リンクなし）Military Charter：3（例 Dongsha Airport）
+- （リンクなし）Grumeti：3（例 Seronera Airstrip）
+- （リンクなし）Kogatende：3（例 Seronera Airstrip）
+- （リンクなし）Lobo：3（例 Seronera Airstrip）
+- （リンクなし）Sasakwa：3（例 Seronera Airstrip）
+- 中華民国：3（例 仙台空港）
+- （リンクなし）Charter：2（例 Macau International Airport）
+- （リンクなし）Krui：2（例 Radin Inten II International Airport）
+- Saravan Airport：2（例 Mehrabad International Airport）
+- Twyfelfontein：2（例 Hosea Kutako International Airport）
+- Nong Khang Airport：2（例 Wattay International Airport）
+- Leshan Heping Airport：2（例 Hangzhou Xiaoshan International Airport）
+- Ringsted：2（例 Roskilde Airport）
+- Svendborg：2（例 Roskilde Airport）
+- Gabriola Island：2（例 Vancouver Harbour Flight Centre）
+- Maple Bay, British Columbia：2（例 Vancouver Harbour Flight Centre）
+- Phinda Private Game Reserve：2（例 Kruger Mpumalanga International Airport）
+- （リンクなし）Fuvahmulah：2（例 Gan International Airport）
+- Calayan Island：2（例 Laoag International Airport）
+- Belle Île：2（例 Rennes–Saint-Jacques Airport）
+- （リンクなし）2=：2（例 Berlin Brandenburg Airport）
+- Quadra Island：2（例 Kenmore Air Harbor）
+- Bliss Landing：2（例 Kenmore Air Harbor）
+- Refuge Cove, British Columbia：2（例 Kenmore Air Harbor）
+- Cortes Island：2（例 Kenmore Air Harbor）
+- Desolation Sound：2（例 Kenmore Air Harbor）
+- Chatterbox Falls：2（例 Kenmore Air Harbor）
+- Malibu, British Columbia：2（例 Kenmore Air Harbor）
+- Stuart Island (British Columbia)：2（例 Kenmore Air Harbor）
+- Sonora Island：2（例 Kenmore Air Harbor）
+- Fisherman's Landing：2（例 Kenmore Air Harbor）
+- Toba Inlet：2（例 Kenmore Air Harbor）
+- （リンクなし）Blangkejeren：2（例 Kualanamu International Airport）
+- Saadani National Park：2（例 Abeid Amani Karume International Airport）
+- Fais Island：2（例 Yap International Airport）
+- Kodinsk Airport：2（例 Krasnoyarsk International Airport）
+- Tarko-Sale Airport：2（例 Salekhard Airport）
+- Naivasha Airport：2（例 Mara Serena Airport）
+- Rubondo Airstrip：2（例 Bukoba Airport）
+- Liwonde Airport：2（例 Mfuwe Airport）
+- Majete Airport：2（例 Mfuwe Airport）
+- Southern Lakeshore Airport：2（例 Mfuwe Airport）
+- （リンクなし）Wasior：2（例 Rendani Airport）
+- （リンクなし）Binuang：2（例 Nunukan Airport）
+- （リンクなし）Long Layu：2（例 Nunukan Airport）
+- （リンクなし）Ilaga：2（例 Mozes Kilangin Airport）
+- （リンクなし）Kepi：2（例 Mozes Kilangin Airport）
+- （リンクなし）Sinak：2（例 Mozes Kilangin Airport）
+- （リンクなし）Waghete：2（例 Mozes Kilangin Airport）
+- （リンクなし）Colonel Hill：2（例 Spring Point Airport）
+- United Nigeria：2（例 Yakubu Gowon Airport）
+- Miyakojima Airport：2（例 Naha Airport）
+- Qaqortoq Heliport：2（例 Qassimiut Heliport）
+- （リンクなし）Selous：2（例 Seronera Airstrip）
+- （リンクなし）Larat：2（例 Karel Sadsuitubun Airport）
+- （リンクなし）Corporate charter：2（例 Saint-Nazaire Montoir Airport）
+- Madrid：1（例 Tocumen International Airport）
+- Sishen Airport：1（例 O. R. Tambo International Airport）
+- （リンクなし）[[Tashkent International Airport：1（例 Vienna International Airport）
+- Obuasi Airport：1（例 Accra International Airport）
+- Berlin BrandenburgAirport：1（例 Vilnius Airport）
+- Hebron-Ben Nevis oil field：1（例 St. John's International Airport）
+- Hibernia (oil field)：1（例 St. John's International Airport）
+- SeaRose FPSO：1（例 St. John's International Airport）
+- Terra Nova FPSO：1（例 St. John's International Airport）
+- Vancouver：1（例 Erik Nielsen Whitehorse International Airport）
+- （リンクなし）Calder：1（例 Blackpool Airport）
+- （リンクなし）Conwy：1（例 Blackpool Airport）
+- Douglas Complex：1（例 Blackpool Airport）
+- （リンクなし）Hamilton：1（例 Blackpool Airport）
+- （リンクなし）Lennox：1（例 Blackpool Airport）
+- （リンクなし）Millom：1（例 Blackpool Airport）
+- （リンクなし）Morecambe：1（例 Blackpool Airport）
+- （リンクなし）OSI：1（例 Blackpool Airport）
+- Maria Madre Island Naval Air Station：1（例 Tepic International Airport）
+- Corendon Airlines：1（例 Timișoara Traian Vuia International Airport）
+- Freebird Airlines：1（例 Timișoara Traian Vuia International Airport）
+- HiSky：1（例 Timișoara Traian Vuia International Airport）
+- Lufthansa City Airlines：1（例 Timișoara Traian Vuia International Airport）
+- Pegasus Airlines：1（例 Timișoara Traian Vuia International Airport）
+- Sky Express (Greece)：1（例 Timișoara Traian Vuia International Airport）
+- SunExpress：1（例 Timișoara Traian Vuia International Airport）
+- TAROM：1（例 Timișoara Traian Vuia International Airport）
+- Turkish Airlines：1（例 Timișoara Traian Vuia International Airport）
+- Wizz Air：1（例 Timișoara Traian Vuia International Airport）
 
 ## 空港に結び付かなかった記事
 
@@ -131,9 +148,51 @@
 - Bilasa Devi Kevat Airport（3 件）
 - Winisk 90（10 件）
 - Lewa Airport（3 件）
+- Mawella Lagoon Airport（2 件）
+- K50 Airstrip（2 件）
+- Janakpur（3 件）
+- Fagaliʻi（2 件）
+- Barbuda Codrington Airport（3 件）
+- Peleliu Airfield（3 件）
+- Gajner, Kanpur（4 件）
+- Gusti Sjamsir Alam Airport（1 件）
+- Naivasha Airport（2 件）
+- Sansha Yongxing Airport（1 件）
+- INS Baaz（2 件）
+- Jalal-Abad Airport（1 件）
+- Transport in Thoothukudi（2 件）
+- Rokot Airport（1 件）
+- Rubondo Airstrip（9 件）
+- Kurumkan Airport（1 件）
+- Transport in Madurai（14 件）
+- Saravan Airport（2 件）
+- Sipalay Airport（2 件）
+- Dubai International Terminal 3（165 件）
+- Jebel Ali Seaplane Base（1 件）
+- Multan Cantt（17 件）
+- Dame-Marie Airport（1 件）
+- Japan–Singapore relations（17 件）
+- Kharhara（5 件）
+- Semliki Airstrip（2 件）
+- Obuasi Airport（1 件）
+- Resunga Airport（1 件）
+- Halwara Airport（1 件）
+- Sukilumba Airport（2 件）
+- Malkangiri Airport（1 件）
+- Nong Khang Airport（3 件）
+- Maria Madre Island Naval Air Station（1 件）
+- Creel Regional Airport（1 件）
+- Gateway International Airport（2 件）
+- Winton Aerodrome (closed 1935)（2 件）
+- Jenderal Besar Abdul Haris Nasution Airport（1 件）
+- Leshan Heping Airport（2 件）
 - Little Andaman（1 件）
 
 ## 読み取りの警告
 
 - FAP Captain José Abelardo Quiñones González International Airport: 日付が読めない: Sky Airline Peru → Lima（begins July 13,2026）
+- Miyazaki Airport: 日付が読めない: Korean Air → Seoul–Incheon（）
+- 札幌飛行場: 日付が読めない: 日本航空 → 奥尻（12月1日から4月下旬まで運休）
+- 札幌飛行場: 日付が読めない: フジドリームエアラインズ → 静岡（2026年は4月29日より再開）
+- 佐渡空港: 日付が読めない: トキエア → 成田（2026年就航予定）
 - 奥尻空港: 日付が読めない: 日本航空 → 札幌/丘珠（12月1日から4月下旬まで運休）

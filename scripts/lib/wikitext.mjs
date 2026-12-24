@@ -38,6 +38,7 @@ export function splitParams(body) {
     else if (two === "]]") { links = Math.max(0, links - 1); i++; }
     else if (two === "{{") { templates++; i++; }
     else if (two === "}}") { templates = Math.max(0, templates - 1); i++; }
+    else if (body[i] === "\n") links = 0; // 閉じ忘れたリンクに、以降の列を巻き込ませない
     else if (body[i] === "|" && !links && !templates) { out.push(body.slice(from, i)); from = i + 1; }
   }
   out.push(body.slice(from));
@@ -46,6 +47,15 @@ export function splitParams(body) {
 
 const TABLE = /\{\{\s*(?:airport[ _-]dest(?:ination)?[ _-]list|空港就航地)\s*(?=[|}\n])/gi;
 const HEADING = /^(={1,6})\s*(.*?)\s*\1\s*$/gm;
+
+const ALL_SUSPENDED = /\ball (?:\w+ ){0,2}flights\b[^.]*\bsuspended\b|\bflights\b[^.]*\b(?:before \d|prior to the suspension)/i;
+
+/** 表のすぐ上の行のうち、見出しの代わりになるもの（太字だけの行・定義の行・全便運休の一文） */
+function introBefore(text, at) {
+  const line = text.slice(0, at).trimEnd().split("\n").pop();
+  const title = /^\s*(?:'{3}(.+?)'{3}|;\s*(.+?))\s*$/.exec(line);
+  return title ? [title[1] ?? title[2]] : ALL_SUSPENDED.test(line) && !/\bha(?:s|ve) resumed\b/i.test(line) ? [ALL_SUSPENDED.exec(line)[0]] : [];
+}
 
 export function findDestinationTables(rawText) {
   const text = cleanWikitext(rawText);
@@ -57,7 +67,7 @@ export function findDestinationTables(rawText) {
       while (path.length && path.at(-1).level >= h.level) path.pop();
       path.push(h);
     }
-    const base = { headings: path.map((h) => h.title), params: [], columns: 2 };
+    const base = { headings: [...path.map((h) => h.title), ...introBefore(text, m.index)], params: [], columns: 2 };
     const end = templateEnd(text, m.index);
     if (end < 0) return { ...base, unclosed: true };
     let columns = 2;
@@ -76,7 +86,10 @@ export function findDestinationTables(rawText) {
 
 const CARGO = /cargo|freight|貨物/i;
 const PASSENGER = /passenger|旅客/i;
-const NOT_CURRENT = /former|previous|\bpast\b|defunct|histor|charter|unscheduled|restriction|future|planned|terminated|suspended|かつて|過去|歴史|沿革|廃止|休止|運休|撤退|チャーター|就航予定|新規就航|就航計画|時代|未定/i;
+const NOT_CURRENT = /former|previous|\bpast\b|defunct|histor|charter|unscheduled|restriction|future|planned|terminated|suspended|closure|before \d|prior to the suspension|かつて|以前|過去|歴史|沿革|廃止|休止|運休|撤退|チャーター|就航予定|新規就航|就航計画|時代|未定/i;
+
+/** 空港そのものが全便運休・閉鎖中であることを表す見出しか */
+export const isSuspended = (headings) => headings.some((h) => ALL_SUSPENDED.test(h) || /\bairport closure\b/i.test(h));
 
 export function isPassengerTable(headings) {
   return headings.every((h) => !NOT_CURRENT.test(h) && (!CARGO.test(h) || PASSENGER.test(h)));

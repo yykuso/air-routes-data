@@ -1,0 +1,33 @@
+{
+  "updated": "2026-12-24",
+  "airports": 4606,
+  "routes": 34011,
+  "routesBySource": {
+    "wikipedia": 33850,
+    "vrs": 161,
+    "official": 0
+  },
+  "license": "CC BY-SA 4.0",
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Virtual Radar Server standing-data",
+      "url": "https://github.com/vradarserver/standing-data",
+      "license": "CC0 1.0"
+    },
+    {
+      "name": "OurAirports",
+      "url": "https://ourairports.com/data/",
+      "license": "Public Domain"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "license": "CC0 1.0"
+    }
+  ]
+}

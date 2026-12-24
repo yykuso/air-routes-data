@@ -19,6 +19,12 @@ test("VRS は両端とも表がない区間だけに使う", () => {
   assert.deepEqual(routes.map((r) => [r.from, r.to, r.source]), [["A", "B", "wikipedia"], ["C", "D", "vrs"]]);
 });
 
+test("全便運休の空港は、相手側の表や VRS にあっても載せない", () => {
+  const { routes } = mergeRoutes({ suspended: new Set(["S"]), overrides: none,
+    listings: [listing("A", ["S", air("X")], ["B", air("X")])], vrsPairs: [{ from: "S", to: "D", airlines: [air("V")] }] });
+  assert.deepEqual(routes.map((r) => [r.from, r.to]), [["A", "B"]]);
+});
+
 test("確認済みの追加・除外を最後に当てる", () => {
   const { routes } = mergeRoutes({ vrsPairs: [], listings: [listing("A", ["B", air("X")], ["B", air("Y")], ["C", air("X")])], overrides: {
     remove: [{ from: "B", to: "A", airline: "Y", url: "u", checked: "2026-12-24" }, { from: "A", to: "C", url: "u", checked: "2026-12-24" }],

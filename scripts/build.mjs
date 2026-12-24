@@ -23,13 +23,14 @@ function toAirline(lang, { title, name }) {
 }
 
 const airports = new Map();
-const listings = [], unknownPages = [], unknownDests = new Map(), warnings = [];
+const suspended = new Set(), listings = [], unknownPages = [], unknownDests = new Map(), warnings = [];
 for (const lang of ["en", "ja"]) for (const page of loadPages(lang)) {
   const airport = index.byTitle(lang, page.title);
   if (lang === "ja" && airport?.country !== "JP") continue;
   const parsed = parseDestinations(page.text, { today });
   if (!airport) { if (parsed.rows.length) unknownPages.push(`${page.title}（${parsed.rows.length} 件）`); continue; }
   warnings.push(...parsed.warnings.map((w) => `${page.title}: ${w}`));
+  if (parsed.suspended) suspended.add(airport.id);
   if (!parsed.tables) continue;
   airports.set(airport.id, airport);
   const rows = [];
@@ -43,7 +44,7 @@ for (const lang of ["en", "ja"]) for (const page of loadPages(lang)) {
 }
 
 const vrsPairs = loadVrsPairs(index);
-const { routes, report } = mergeRoutes({ listings, vrsPairs, overrides });
+const { routes, report } = mergeRoutes({ listings, vrsPairs, overrides, suspended });
 const routeCount = new Map();
 for (const { from, to } of routes) for (const id of [from, to]) {
   routeCount.set(id, (routeCount.get(id) ?? 0) + 1);
@@ -100,6 +101,10 @@ ${list(changes)}
 ## 当たらなくなった除外（overrides.json）
 
 ${list(report.unusedRemovals)}
+
+## 全便運休・閉鎖中とみなした空港
+
+${list([...suspended].map((id) => index.byIcao(id)?.name ?? id))}
 
 ## 結び付かなかった行き先（多い順に 100 件）
 

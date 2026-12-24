@@ -74,3 +74,14 @@ test("太字でない「季節運航：」も区切りとして読む", () => {
   const { rows } = parse("[[A空港|A]]<br />季節運航：[[B空港|B]]、[[C空港|C]]");
   assert.deepEqual(rows.map((r) => [r.dest.name, r.seasonal]), [["A", false], ["B", true], ["C", true]]);
 });
+
+test("表が全便運休・閉鎖のものだけなら、運休中の空港として知らせる", () => {
+  const page = (text) => parseDestinations(text, { today: "2026-12-24" }).suspended;
+  const table = "{{Airport destination list\n| [[X]] | [[Rome Airport|Rome]] }}";
+  assert.equal(page(`==Airlines and destinations==\nAll passenger flights were suspended indefinitely.\n${table}`), true);
+  assert.equal(page(`==Airlines and destinations==\nThe following airlines operated flights prior to the suspension of airspace:\n${table}`), true);
+  assert.equal(page(`==Airlines and destinations at the time of airport closure==\n${table}`), true);
+  assert.equal(page(`==Airlines and destinations==\nIn 2014 all flights were suspended. Since then, X has resumed service.\n${table}`), false);
+  assert.equal(page(`==Former airlines and destinations==\n${table}`), false);
+  assert.equal(page(`==Airlines and destinations==\n${table}\n==Destinations before closure==\n${table}`), false);
+});

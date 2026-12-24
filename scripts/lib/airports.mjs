@@ -30,10 +30,10 @@ export function createAirportIndex({ ourairports, wikidata, redirects }) {
   const titles = { en: new Map(), ja: new Map() };
   const first = (codes, map) => { for (const c of codes) if (map.has(c)) return map.get(c); return null; };
   for (const { iata, icao, en, ja } of items.values()) {
-    // ICAO があるのに見つからない空港は閉鎖済みのことが多く、IATA は使い回されるので使わない
+    // ICAO があるのに見つからない空港は閉鎖済みのことが多く、IATA は使い回されるので、名前も同じときだけ使う
     const byCode = first(icao, byIcao);
     const byIataCode = first(iata, byIata);
-    const airport = byCode ?? (icao.size === 0 || !byIataCode?.icao ? byIataCode : null) ?? byLink.get(en) ?? null;
+    const airport = byCode ?? (icao.size === 0 || !byIataCode?.icao || byIataCode.name === en ? byIataCode : null) ?? byLink.get(en) ?? null;
     if (!airport) continue;
     if (ja) airport.nameJa ??= ja.replace(/\s*[(（][^)）]*[)）]$/, "");
     if (en) titles.en.set(en, airport);

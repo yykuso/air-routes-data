@@ -1,5 +1,5 @@
 // 就航路線の表から、today に運航している行き先を読み取る
-import { findDestinationTables, isPassengerTable, templateEnd } from "./wikitext.mjs";
+import { findDestinationTables, isPassengerTable, isSuspended, templateEnd } from "./wikitext.mjs";
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const MONTH = MONTHS.map((m) => `${m}|${m.slice(0, 3)}`).join("|");
@@ -200,5 +200,5 @@ export function parseDestinations(pageText, { today }) {
       }
     }
   }
-  return { rows, warnings, tables };
+  return { rows, warnings, tables, suspended: !tables && all.some((t) => isSuspended(t.headings)) };
 }

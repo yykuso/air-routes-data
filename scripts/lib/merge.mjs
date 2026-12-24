@@ -2,7 +2,7 @@
 
 const pairKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
-export function mergeRoutes({ listings, vrsPairs, overrides }) {
+export function mergeRoutes({ listings, vrsPairs, overrides, suspended = new Set() }) {
   const pairs = new Map();
   const add = (a, b, airline, seasonal, source) => {
     const key = pairKey(a, b);
@@ -24,6 +24,9 @@ export function mergeRoutes({ listings, vrsPairs, overrides }) {
     add(from, to, null, false, "vrs");
     for (const airline of airlines) add(from, to, airline, false, "vrs");
   }
+
+  // 全便運休の空港は、相手側の表や VRS が古いまま残していても載せない
+  for (const key of pairs.keys()) if (key.split("|").some((id) => suspended.has(id))) pairs.delete(key);
 
   const unusedRemovals = [];
   for (const { from, to, airline } of overrides.remove) {

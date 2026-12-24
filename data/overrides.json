@@ -1,4 +1,18 @@
 {
   "add": [],
-  "remove": []
+  "remove": [
+    {"from":"RJAA","to":"RJSY","reason":"ジェットスター・ジャパンの2026年冬ダイヤ全18路線にない","url":"https://files.jetstar.com/api/public/content/20260828","checked":"2026-12-24"},
+    {"from":"RJAA","to":"RORS","reason":"ジェットスター・ジャパンの2026年冬ダイヤ全18路線にない","url":"https://files.jetstar.com/api/public/content/20260828","checked":"2026-12-24"},
+    {"from":"RJBB","to":"RJFT","reason":"ジェットスター・ジャパンの2026年冬ダイヤ全18路線にない","url":"https://files.jetstar.com/api/public/content/20260828","checked":"2026-12-24"},
+    {"from":"RJBB","to":"RJOK","reason":"ジェットスター・ジャパンの2026年冬ダイヤ全18路線にない","url":"https://files.jetstar.com/api/public/content/20260828","checked":"2026-12-24"},
+    {"from":"RJBB","to":"RORS","reason":"ジェットスター・ジャパンの2026年冬ダイヤ全18路線にない","url":"https://files.jetstar.com/api/public/content/20260828","checked":"2026-12-24"},
+    {"from":"RJAA","to":"RJSD","reason":"トキエアの運航路線は新潟と札幌（丘珠）・名古屋（中部）・神戸の間だけ","url":"https://tokiair.com/schedules/","checked":"2026-12-24"},
+    {"from":"RJSD","to":"RJSN","reason":"トキエアの運航路線は新潟と札幌（丘珠）・名古屋（中部）・神戸の間だけ","url":"https://tokiair.com/schedules/","checked":"2026-12-24"},
+    {"from":"RJSN","to":"RJSS","reason":"トキエアの運航路線は新潟と札幌（丘珠）・名古屋（中部）・神戸の間だけ","url":"https://tokiair.com/schedules/","checked":"2026-12-24"},
+    {"from":"RJCO","to":"RJGG","reason":"トキエアの運航路線は新潟と札幌（丘珠）・名古屋（中部）・神戸の間だけ","url":"https://tokiair.com/schedules/","checked":"2026-12-24"},
+    {"from":"RJFF","to":"RJFG","reason":"日本エアコミューターの運航路線一覧にない","url":"https://www.jac.co.jp/network/","checked":"2026-12-24"},
+    {"from":"RJKA","to":"RJKB","reason":"日本エアコミューターの運航路線一覧にない","url":"https://www.jac.co.jp/network/","checked":"2026-12-24"},
+    {"from":"RJGG","to":"RJOC","reason":"フジドリームエアラインズの出雲線は名古屋（小牧）・静岡・仙台だけ","url":"https://www.fujidream.co.jp/timetable/","checked":"2026-12-24"},
+    {"from":"RJFR","to":"ROAH","reason":"「北九州⇔沖縄（那覇）運航再開の予定はございません」","url":"https://www.starflyer.jp/timetable/","checked":"2026-12-24"}
+  ]
 }
