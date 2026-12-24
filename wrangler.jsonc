@@ -1,0 +1,9 @@
+{
+  // public/ をそのまま配信する（プログラムはない）。応答ヘッダーは public/_headers に書く
+  "name": "air-routes-data",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "air-routes.searoute.info", "custom_domain": true }]
+}
