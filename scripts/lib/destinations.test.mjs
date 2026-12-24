@@ -69,3 +69,8 @@ test("読めない日付は残して知らせる", () => {
 test("地名のかっこは無視する", () => {
   assert.deepEqual(names("[[Portland International Airport|Portland (OR)]], [[A]] (via [[B]])"), ["Portland (OR)", "A"]);
 });
+
+test("太字でない「季節運航：」も区切りとして読む", () => {
+  const { rows } = parse("[[A空港|A]]<br />季節運航：[[B空港|B]]、[[C空港|C]]");
+  assert.deepEqual(rows.map((r) => [r.dest.name, r.seasonal]), [["A", false], ["B", true], ["C", true]]);
+});

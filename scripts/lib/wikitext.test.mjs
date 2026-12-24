@@ -45,3 +45,12 @@ test("旅客の表だけを選ぶ（上位の見出しも見る）", () => {
     ["かつて就航していた路線", "国内線"], ["運休中または廃止となった路線"], ["休廃止路線", "国内線"], ["就航予定"], ["国内線（広島空港時代）"]])
     assert.equal(isPassengerTable(h), false, h.join(">"));
 });
+
+test("番号付きの引数は、その番号の位置に入る", () => {
+  const [t] = findDestinationTables("{{Airport-dest-list\n|3={{nowrap|[[X]]}}|4=[[A]], [[B]]\n|1=[[Y]]|2=[[C]]\n}}");
+  assert.deepEqual(t.params.map((s) => s.trim()), ["[[Y]]", "[[C]]", "{{nowrap|[[X]]}}", "[[A]], [[B]]"]);
+});
+
+test("就航制限の表は使わない", () => {
+  assert.equal(isPassengerTable(["Operations", "Perimeter restrictions"]), false);
+});

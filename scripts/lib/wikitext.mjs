@@ -62,19 +62,21 @@ export function findDestinationTables(rawText) {
     if (end < 0) return { ...base, unclosed: true };
     let columns = 2;
     const params = [];
+    let position = 0;
     // 最初の要素はテンプレート名の後ろ（空）なので捨てる
     for (const p of splitParams(text.slice(m.index + m[0].length, end - 2)).slice(1)) {
       const named = /^\s*([A-Za-z0-9_]{1,30})\s*=/.exec(p);
-      if (!named) params.push(p);
+      if (!named) params[position++] = p;
+      else if (/^\d+$/.test(named[1]) && +named[1] >= 1 && +named[1] <= 2000) params[+named[1] - 1] = p.slice(named[0].length);
       else if (/^3rdcoltitle$/i.test(named[1])) columns = 3;
     }
-    return { ...base, params, columns };
+    return { ...base, params: Array.from(params, (p) => p ?? ""), columns };
   });
 }
 
 const CARGO = /cargo|freight|貨物/i;
 const PASSENGER = /passenger|旅客/i;
-const NOT_CURRENT = /former|previous|\bpast\b|defunct|histor|charter|unscheduled|future|planned|terminated|suspended|かつて|過去|歴史|沿革|廃止|休止|運休|撤退|チャーター|就航予定|新規就航|就航計画|時代|未定/i;
+const NOT_CURRENT = /former|previous|\bpast\b|defunct|histor|charter|unscheduled|restriction|future|planned|terminated|suspended|かつて|過去|歴史|沿革|廃止|休止|運休|撤退|チャーター|就航予定|新規就航|就航計画|時代|未定/i;
 
 export function isPassengerTable(headings) {
   return headings.every((h) => !NOT_CURRENT.test(h) && (!CARGO.test(h) || PASSENGER.test(h)));

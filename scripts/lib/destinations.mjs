@@ -127,6 +127,12 @@ function parseCell(cell, labels) {
     const t = stripMarkup(text).replace(/^(?:and|&|及び|と)\s+/i, "").replace(/\s+(?:and|&)$/i, "").replace(/^[・\s,.;/]+|[・\s,.;:]+$/g, "").trim();
     text = "";
     // リンクの前後に付いた飾りの文字は行き先ではない
+    const heading = /^\[?(?:季節(?:運航|便|限定|運行)?|(チャーター)便?|(通年)(?:運航|便)?)\]?\s*[：:]?$/.exec(t);
+    if (heading) {
+      group++;
+      mode = heading[1] ? "charter" : heading[2] ? "regular" : "seasonal";
+      return;
+    }
     if (!t || /^(?:and|&|both|via|or)$/i.test(t)) return;
     if (linkedSinceSep && !s.includes("・")) return;
     if (labels.has(t)) return push({ title: labels.get(t), name: t });
