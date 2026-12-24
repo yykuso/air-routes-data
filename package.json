@@ -1,0 +1,11 @@
+{
+  "name": "air-routes-data",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"scripts/**/*.test.mjs\""
+  }
+}
